@@ -17,7 +17,13 @@ function updateProgressMessage(studyHours, dailyTarget){
 }
 
 function calculateProgress(studyHours, dailyTarget){
-    return (studyHours / dailyTarget) * 100;
+    if(dailyTarget>0){
+        return Math.min((studyHours / dailyTarget) * 100, 100);
+    }
+    
+        return 0;
+    
+    
 }
 
 function updateSubjectProgress(progress, percentageElement, progressBar){
@@ -86,7 +92,7 @@ updateSubjectProgress(javaProgress, javaPercentageElement, javaProgressBar);
 
 // ARRAYS
 
-const subjectHours = [1, 1, 1, 1, 1];
+const subjectHours = [1, 4, 3, 2, 6];
 // console.log(subjectHours);
 // console.log(subjectHours.length);
 // subjectHours[1] = 6;
@@ -97,14 +103,14 @@ const subjects = ["DBMS", "DSA", "OS", "CN", "Java"];
 
 
 
-// for...of loop loop
-for(const hours of subjectHours){
-    console.log(calculateProgress(hours, dailyTarget) + "%");
-}
+// // for...of loop loop
+// for(const hours of subjectHours){
+//     console.log(calculateProgress(hours, dailyTarget) + "%");
+// }
 
-for(let i =0;i<subjectHours.length;i++){
-    console.log(subjects[i] + " : " + calculateProgress(subjectHours[i], dailyTarget) + "%");
-}
+// for(let i =0;i<subjectHours.length;i++){
+//     console.log(subjects[i] + " : " + calculateProgress(subjectHours[i], dailyTarget) + "%");
+// }
 
 //updating bar and percentage
 
@@ -113,11 +119,27 @@ for(let i =0;i<subjectHours.length;i++){
     const bar = document.querySelector("." + subjects[i].toLowerCase() + "-width");
     const percentage = document.getElementById(subjects[i].toLowerCase() + "-percentage");
 
-    updateSubjectProgress(pro, percentage, bar);
+    // if(percentage && bar){
+    //     console.log(subjects[i] + " : " + calculateProgress(subjectHours[i], dailyTarget) + "%");
+    //     updateSubjectProgress(pro, percentage, bar);
+    // }
+    // else{
+    //     console.warn(subjects[i] + " element is missing");
+    // }
+
+    if(!percentage || !bar){
+        console.warn(subjects[i] + " elements is missing");
+        continue;
+    }
+    
+        console.log(subjects[i] + " : " + pro + "%");
+        updateSubjectProgress(pro, percentage, bar);
+    
+
+    
 }
 
-const check = document.getElementById("automata-percenntage")
-console.log(check);
+
 
 
 
