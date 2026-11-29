@@ -99,7 +99,7 @@ const subjectHours = [1, 4, 3, 2, 6];
 // subjectHours.push(1);
 // console.log(subjectHours);
 
-const subjects = ["DBMS", "DSA", "OS", "CN", "Java"];
+const subjectsArray = ["DBMS", "DSA", "OS", "CN", "Java"];
 
 
 
@@ -114,10 +114,10 @@ const subjects = ["DBMS", "DSA", "OS", "CN", "Java"];
 
 //updating bar and percentage
 
-for(let i =0;i<subjectHours.length;i++){
-    const pro = calculateProgress(subjectHours[i], dailyTarget);
-    const bar = document.querySelector("." + subjects[i].toLowerCase() + "-width");
-    const percentage = document.getElementById(subjects[i].toLowerCase() + "-percentage");
+// for(let i =0;i<subjectHours.length;i++){
+//     const pro = calculateProgress(subjectHours[i], dailyTarget);
+//     const bar = document.querySelector("." + subjects[i].toLowerCase() + "-width");
+//     const percentage = document.getElementById(subjects[i].toLowerCase() + "-percentage");
 
     // if(percentage && bar){
     //     console.log(subjects[i] + " : " + calculateProgress(subjectHours[i], dailyTarget) + "%");
@@ -127,16 +127,62 @@ for(let i =0;i<subjectHours.length;i++){
     //     console.warn(subjects[i] + " element is missing");
     // }
 
-    if(!percentage || !bar){
-        console.warn(subjects[i] + " elements is missing");
-        continue;
-    }
+//     if(!percentage || !bar){
+//         console.warn(subjects[i] + " elements is missing");
+//         continue;
+//     }
     
-        console.log(subjects[i] + " : " + pro + "%");
-        updateSubjectProgress(pro, percentage, bar);
-    
+//         console.log(subjects[i] + " : " + pro + "%");
+//         updateSubjectProgress(pro, percentage, bar);
+// }
 
-    
+//OBJECTS
+
+const dsa = {
+    name : "DSA",
+    hours : 4,
+    completed : false
+};
+
+const dbms = {
+    name : "DBMS",
+    hours : 3,
+    completed : true
+};
+
+const subjects = [
+    {
+        name: "DBMS",
+        hours : 3,
+        completed : true
+    },
+    {
+        name: "DSA",
+        hours : 4,
+        completed : false
+    },
+    {
+        name: "OS",
+        hours : 2,
+        completed : false
+    },
+    {
+        name: "CN",
+        hours : 3,
+        completed : false
+    },
+    {
+        name: "Java",
+        hours : 5,
+        completed : true
+    }
+]
+
+for(let i =0; i<subjects.length;i++){
+    console.log(subjects[i].name + " : " + subjects[i].hours + " hours");
+    if(subjects[i].completed){
+        console.log(subjects[i].name + " is completed");
+    }
 }
 
 
