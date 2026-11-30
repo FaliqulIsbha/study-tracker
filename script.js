@@ -37,8 +37,8 @@ let dailyCompleted = false;
 let unassignedNotes;
 let empty = null;
 const dailyTarget = 5;
-const dsaHours = 3;
-const javaHours = 4;
+// const dsaHours = 3;
+// const javaHours = 4;
 
 updateProgressMessage(studyHours, dailyTarget);
 
@@ -51,9 +51,9 @@ let readyForToday = (goalCompleted && assignmentCompleted);
 
 let progress = calculateProgress(studyHours,dailyTarget);
 
-const dsaProgress = calculateProgress(dsaHours, dailyTarget);
+// const dsaProgress = calculateProgress(dsaHours, dailyTarget);
 
-const javaProgress = calculateProgress(javaHours, dailyTarget);
+// const javaProgress = calculateProgress(javaHours, dailyTarget);
 
 
 
@@ -74,11 +74,11 @@ studyTimeElement.textContent = (studyHours) + "/" + dailyTarget + " hours studie
 const progressBar = document.getElementById("progress-fill");
 progressBar.style.width = progress + "%";
 
-const dsaProgressBar = document.querySelector(".dsa-width");
-const dsaPercentageElement = document.getElementById("dsa-percentage");
+// const dsaProgressBar = document.querySelector(".dsa-width");
+// const dsaPercentageElement = document.getElementById("dsa-percentage");
 
-const javaPercentageElement = document.getElementById("java-percentage");
-const javaProgressBar = document.querySelector(".java-width");
+// const javaPercentageElement = document.getElementById("java-percentage");
+// const javaProgressBar = document.querySelector(".java-width");
 
 
 
@@ -86,20 +86,20 @@ const javaProgressBar = document.querySelector(".java-width");
 // dsaProgressBar.style.width = dsaProgress + "%";
 
 
-updateSubjectProgress(dsaProgress, dsaPercentageElement, dsaProgressBar);
+// updateSubjectProgress(dsaProgress, dsaPercentageElement, dsaProgressBar);
 
-updateSubjectProgress(javaProgress, javaPercentageElement, javaProgressBar);
+// updateSubjectProgress(javaProgress, javaPercentageElement, javaProgressBar);
 
 // ARRAYS
 
-const subjectHours = [1, 4, 3, 2, 6];
+// const subjectHours = [1, 4, 3, 2, 6];
 // console.log(subjectHours);
 // console.log(subjectHours.length);
 // subjectHours[1] = 6;
 // subjectHours.push(1);
 // console.log(subjectHours);
 
-const subjectsArray = ["DBMS", "DSA", "OS", "CN", "Java"];
+// const subjectsArray = ["DBMS", "DSA", "OS", "CN", "Java"];
 
 
 
@@ -138,17 +138,17 @@ const subjectsArray = ["DBMS", "DSA", "OS", "CN", "Java"];
 
 //OBJECTS
 
-const dsa = {
-    name : "DSA",
-    hours : 4,
-    completed : false
-};
+// const dsa = {
+//     name : "DSA",
+//     hours : 4,
+//     completed : false
+// };
 
-const dbms = {
-    name : "DBMS",
-    hours : 3,
-    completed : true
-};
+// const dbms = {
+//     name : "DBMS",
+//     hours : 3,
+//     completed : true
+// };
 
 const subjects = [
     {
@@ -183,6 +183,20 @@ for(let i =0; i<subjects.length;i++){
     if(subjects[i].completed){
         console.log(subjects[i].name + " is completed");
     }
+}
+
+for(let i =0;i<subjects.length;i++){
+    const progress = calculateProgress(subjects[i].hours,dailyTarget);
+    console.log(subjects[i].name + " : " + progress + "%");
+
+    const percentage = document.getElementById(subjects[i].name.toLowerCase() + "-percentage");
+    const bar = document.querySelector("." + subjects[i].name.toLowerCase() + "-width");
+    if(!percentage || !bar){
+        console.warn(subjects[i].name + " elements are missing");
+        continue;
+    }
+
+    updateSubjectProgress(progress, percentage, bar);
 }
 
 
