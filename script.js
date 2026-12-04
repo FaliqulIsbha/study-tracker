@@ -1,6 +1,6 @@
 console.log("Hello, Student Study Tracker");
-// console.log(typeof null);
-// console.log(typeof undefined);
+
+
 
 
 function updateProgressMessage(studyHours, dailyTarget){
@@ -37,23 +37,19 @@ let dailyCompleted = false;
 let unassignedNotes;
 let empty = null;
 const dailyTarget = 5;
-// const dsaHours = 3;
-// const javaHours = 4;
+
 
 updateProgressMessage(studyHours, dailyTarget);
 
 
 
 let assignmentCompleted = true;
-// let progress = (studyHours/dailyTarget) * 100;
 let goalCompleted = (studyHours >= dailyTarget);
 let readyForToday = (goalCompleted && assignmentCompleted);
 
 let progress = calculateProgress(studyHours,dailyTarget);
 
-// const dsaProgress = calculateProgress(dsaHours, dailyTarget);
 
-// const javaProgress = calculateProgress(javaHours, dailyTarget);
 
 
 
@@ -154,7 +150,7 @@ const subjects = [
     {
         name: "DBMS",
         hours : 3,
-        completed : true
+        completed : false
     },
     {
         name: "DSA",
@@ -175,6 +171,7 @@ const subjects = [
         name: "Java",
         hours : 5,
         completed : true
+
     }
 ]
 
@@ -198,6 +195,57 @@ for(let i =0;i<subjects.length;i++){
 
     updateSubjectProgress(progress, percentage, bar);
 }
+
+// ARRAY FUNCTIONS
+
+subjects.forEach(function(element, index){
+    if(index !== 0 && index !== subjects.length-1){
+        console.log(index + " : " + element.name);
+
+    }
+   
+    
+});
+
+// FOR EACH LOOP
+
+subjects.forEach(function(element, index){
+    if(index !== 0 && index !== subjects.length-1){
+        console.log(element.name + " : " + element.hours + " hours");
+    }
+});
+
+// FILTER()
+
+const completedSubjects = subjects.filter(function(element){
+  return element.completed === true
+    
+});
+
+
+
+completedSubjects.forEach(function(element){
+    console.log(element.name);
+})
+
+// FIND()
+
+const dsaSubject = subjects.find(function(element){
+   return element.name === "DSA";
+})
+
+console.log(dsaSubject);
+
+// day 19 implementation
+
+const completedTargetSubject = subjects.find(function(element){
+   return element.hours >= dailyTarget;
+})
+
+console.log(completedTargetSubject);
+
+
+
 
 
 
