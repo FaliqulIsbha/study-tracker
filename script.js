@@ -244,7 +244,46 @@ const completedTargetSubject = subjects.find(function(element){
 
 console.log(completedTargetSubject);
 
+// MAP()
 
+const subjectHours = subjects.map(function(element){
+    return element.hours;
+});
+console.log(subjectHours);
+const subjectProgress = subjects.map(function(element){
+    return (element.hours / dailyTarget) * 100;
+});
+console.log(subjectProgress);
+
+
+//filter and map
+
+// const targetReachedSubjects = subjects.filter(function(element){
+//     return element.hours>= dailyTarget;
+    
+// });
+
+// const targetReachedNames = targetReachedSubjects.map(function(element){
+//     return element.name;
+// })
+
+
+// CHAINING OF FUNCTION
+const targetReachedNames = subjects
+    .filter(function(element) {
+        return element.hours >= dailyTarget;
+    })
+    .map(function(element) {
+        return element.name;
+    });
+
+console.log(targetReachedNames);
+
+
+
+
+
+console.log(targetReachedNames);
 
 
 
