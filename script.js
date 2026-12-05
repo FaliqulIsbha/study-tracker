@@ -305,12 +305,56 @@ if(allCompleted){
     console.log("All subjects completed!!");
 }
 
+// pending using some()
+
 const stillPending = subjects.some(function(element){
     return !element.completed;
 })
 if(stillPending){
     console.log("Some subjects are still pending");
 }
+
+// reduce()
+
+const totalHours = subjects.reduce(function(sum, element){
+   
+        return sum+ element.hours;
+
+
+},0);
+
+console.log(totalHours);
+
+
+const completedHours = subjects.reduce(function(sum, element){
+    if(element.hours>= dailyTarget){
+        return sum + element.hours;
+    }
+    else{
+        return sum;
+    }
+}, 0);
+
+console.log(completedHours);
+
+
+const subjectCompleted = subjects.reduce(function(completed, element){
+        if(element.completed){
+            return completed + 1;
+        }
+        else{
+            return completed;
+        }
+}, 0);
+
+console.log(subjectCompleted);
+
+
+
+
+console.log(totalHours/subjects.length);
+
+
 
 
 
