@@ -279,11 +279,38 @@ const targetReachedNames = subjects
 
 console.log(targetReachedNames);
 
+// some()
+
+const hasReachedTarget = subjects.some(function(element){
+    return element.hours >= dailyTarget;
+});
+
+console.log(hasReachedTarget);
 
 
+// every()
 
 
-console.log(targetReachedNames);
+const allReachedTarget = subjects.every(function(element){
+    return element.hours >= dailyTarget;
+});
+
+console.log(allReachedTarget);
+
+const allCompleted = subjects.every(function(element){
+    return element.completed;
+})
+
+if(allCompleted){
+    console.log("All subjects completed!!");
+}
+
+const stillPending = subjects.some(function(element){
+    return !element.completed;
+})
+if(stillPending){
+    console.log("Some subjects are still pending");
+}
 
 
 
