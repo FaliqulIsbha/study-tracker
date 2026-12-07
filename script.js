@@ -348,14 +348,55 @@ const subjectCompleted = subjects.reduce(function(completed, element){
 }, 0);
 
 console.log(subjectCompleted);
-
-
-
-
 console.log(totalHours/subjects.length);
 
+// DAY 23
+
+const multi = subjects
+    .filter(function(element){
+        if(element.completed && element.hours>=3){
+            return element;
+        }
+    })
+    .map(function(subject){
+        return subject.name;
+    })
+console.log(multi);
 
 
+const multi2 = subjects.every(function(element){
+    if(!element.completed){
+        return true;
+    }
+    return element.hours >= 3;
+})
+console.log(multi2);
+
+
+const multi3 = subjects.find(function(element){
+    return element.completed === false && element.hours < 3;
+})
+
+console.log(multi3);
+
+
+const multi4 = subjects.reduce(function(count, element){
+    if(element.completed){
+       return  count +1;
+    }
+    return count;
+    },0);
+
+console.log((multi4/subjects.length)*100 + "%"+ " subjects has been completed.");
+
+const multi5 = subjects.reduce(function(count, element){
+    if(element.hours >= dailyTarget){
+        return count +1;
+    }
+    return count;
+}, 0);
+
+console.log((multi5/subjects.length)*100 + "%" + " subjects have reached the daily target.");
 
 
 
