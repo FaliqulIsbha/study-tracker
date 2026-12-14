@@ -140,3 +140,12 @@ main{
 }
 
 *{box-sizing: border-box;}
+
+.style-input{
+    height: 70px;
+    width: 125px;
+}
+
+.style-button{
+    width : 75px;
+}

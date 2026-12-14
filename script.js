@@ -398,6 +398,65 @@ const multi5 = subjects.reduce(function(count, element){
 
 console.log((multi5/subjects.length)*100 + "%" + " subjects have reached the daily target.");
 
+// day 24 challenges
+
+
+// #1
+const pendingSubject = subjects.filter(function(element){
+    return !(element.completed);
+})
+.map(function(element){
+    return element.name;
+})
+console.log(pendingSubject);
+
+// #2
+
+const noOfCompletedSubjects = subjects.reduce(function(sum, element){
+    if(element.completed){
+        return sum+1;
+    }
+    return sum;
+
+},0);
+
+console.log(noOfCompletedSubjects);
+
+//INPUT AND BUTTo using DOM
+
+const inputStudyHours = document.getElementById("study-hours-input");
+const buttonStudyHours = document.getElementById("study-hours-button");
+
+
+
+buttonStudyHours.addEventListener("click", function(){
+    const enteredHours = inputStudyHours.value;
+    if(enteredHours === ""){
+        return;
+    }
+    const newStudyHours = Number(enteredHours);
+   
+    if(newStudyHours >= 0 && ! Number.isNaN(newStudyHours)){
+        // update dashboard
+        console.log("Update button clicked!");
+         studyHours = newStudyHours;
+
+         progress = calculateProgress(studyHours, dailyTarget);
+         updateProgressMessage(studyHours, dailyTarget);
+
+        studyTimeElement.textContent = "Study time : " + studyHours + "/" + dailyTarget + " hours";
+         percentageElement.textContent = progress + "% completed";
+         progressBar.style.width = progress +"%";
+    }
+    
+});
+
+
+
+
+
+
+
 
 
 
