@@ -316,14 +316,14 @@ if(stillPending){
 
 // reduce()
 
-const totalHours = subjects.reduce(function(sum, element){
+// const totalHours = subjects.reduce(function(sum, element){
    
-        return sum+ element.hours;
+//         return sum+ element.hours;
 
 
-},0);
+// },0);
 
-console.log(totalHours);
+// console.log(totalHours);
 
 
 const completedHours = subjects.reduce(function(sum, element){
@@ -348,7 +348,7 @@ const subjectCompleted = subjects.reduce(function(completed, element){
 }, 0);
 
 console.log(subjectCompleted);
-console.log(totalHours/subjects.length);
+// console.log(totalHours/subjects.length);
 
 // DAY 23
 
@@ -473,6 +473,54 @@ button.addEventListener("click", function(){
      studyTimeElement.textContent = num + "/" + dailyTarget + "hours studied";
      progressBar.style.width = progress + "%";
 })
+
+const addHoursInput = document.getElementById("add-hours-input");
+const addHoursButton = document.getElementById("add-hours-button");
+const addTotalHours = document.getElementById("total-hours");
+
+let totalHours = 0;
+
+// addHoursInput.addEventListener("input", function(){
+//     const num = addHoursInput.value;
+//     const hours = Number(num);
+//     if(addHoursInput.value === ""){
+//         addTotalHours.textContent = "Total hours : " + totalHours;
+
+//         return;
+//     }
+
+//     if(hours<0 && Number.isNaN(hours)){
+//         addTotalHours.textContent = "Total hours : " + totalHours;
+//         return;
+//     }
+//     totalHours += hours;
+//     addTotalHours.textContent = "Total hours : " + totalHours;
+
+// })
+
+addHoursButton.addEventListener("click", function(){
+
+ const num = addHoursInput.value;
+ const hours = Number(num);
+    if(addHoursInput.value === ""){
+        addTotalHours.textContent = "Total hours: " + totalHours;
+
+        return;
+    }
+
+    if(hours<0 || Number.isNaN(hours)){
+        addTotalHours.textContent = "Total hours: " + totalHours;
+        return;
+    }
+    totalHours += hours;
+    addTotalHours.textContent = "Total hours: " + totalHours;
+    addHoursInput.value = "";
+
+})
+
+
+
+
 
 
 
