@@ -518,6 +518,13 @@ addHoursButton.addEventListener("click", function(){
 
 })
 
+const resetButton = document.getElementById("reset-button");
+
+resetButton.addEventListener("click", function(){
+    totalHours = 0;
+    addTotalHours.textContent = "Total hours: " + totalHours;
+    addHoursInput.value = "";
+})
 
 
 
