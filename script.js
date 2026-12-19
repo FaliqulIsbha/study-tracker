@@ -545,6 +545,29 @@ stopButton.addEventListener("click", function(){
      targetButton.removeEventListener("click", sayHello);
 });
 
+ const grandparent = document.getElementById("grandparent");
+ const parent = document.getElementById("parent");
+ const child = document.getElementById("child");
+
+ grandparent.addEventListener("click", function(event){
+    console.log("Grandparent");
+    console.log("Grandparent : " + event.target.id);
+    console.log("Grandparent's current : "+ event.currentTarget.id);
+ })
+
+ parent.addEventListener("click", function(event){
+    console.log("Parent");
+    console.log("Parent : " + event.target.id);
+    console.log("Parent's current : " + event.currentTarget.id);
+    event.stopPropagation();
+ })
+
+ child.addEventListener("click", function(event){
+    console.log("Child");
+    console.log("Child : " + event.target.id);
+    console.log("Child's current : " +event.currentTarget.id);
+ })
+
 
 
 
