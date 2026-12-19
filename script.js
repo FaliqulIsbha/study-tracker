@@ -1,5 +1,9 @@
 console.log("Hello, Student Study Tracker");
 
+function sayHello(){
+    console.log("Button clicked!");
+}
+
 
 
 
@@ -527,7 +531,19 @@ resetButton.addEventListener("click", function(){
 })
 
 
+const targetButton = document.getElementById("target-button");
+const startButton = document.getElementById("start-button");
+const stopButton = document.getElementById("stop-button");
 
+
+startButton.addEventListener("click", function(){
+    targetButton.addEventListener("click", sayHello);
+
+})
+
+stopButton.addEventListener("click", function(){
+     targetButton.removeEventListener("click", sayHello);
+});
 
 
 
