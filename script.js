@@ -578,6 +578,29 @@ stopButton.addEventListener("click", function(){
 
 
 
+ const subjectForm = document.getElementById("subject-form");
+ const subjectInput = document.getElementById("subject-input");
+ const subjectMessage = document.getElementById("message");
+
+
+ subjectForm.addEventListener("submit", function(event){
+
+        event.preventDefault();
+        const enteredSubject = subjectInput.value.trim();
+        if(enteredSubject === ""){
+            subjectMessage.textContent = "Please enter a subject!";
+            subjectInput.value = "";
+            return; 
+        }
+        subjectMessage.textContent = enteredSubject + " added successfully!";
+        subjectInput.value = "";
+        
+ })
+
+
+
+
+
 
 
 
