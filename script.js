@@ -35,6 +35,14 @@ function updateSubjectProgress(progress, percentageElement, progressBar){
     progressBar.style.width = progress + "%";
 }
 
+
+function resetDashboard(){
+    studyTimeElement.textContent = "0/" + dailyTarget + " hours studied";
+    percentageElement.textContent = "0% completed";
+    progressBar.style.width = "0%";
+    updateProgressMessage(0, dailyTarget);
+}
+
 const myName = "Faliqul Isbha";
 let studyHours = 0;
 let dailyCompleted = false;
@@ -434,20 +442,20 @@ const button = document.getElementById("study-hours-button");
 
 input.addEventListener("input", function(){
     if(input.value === ""){
-        studyTimeElement.textContent ="0/" + dailyTarget + "hours studied";
+        studyTimeElement.textContent ="0/" + dailyTarget + " hours studied";
         progressBar.style.width = 0 + "%";
 
         return;
     }
      const num = Number(input.value);
     if(num < 0 || Number.isNaN(num)){
-         studyTimeElement.textContent ="0/" + dailyTarget + "hours studied";
+         studyTimeElement.textContent ="0/" + dailyTarget + " hours studied";
         progressBar.style.width = 0 + "%";
 
         return;
 
     }
-    studyTimeElement.textContent = num + "/" + dailyTarget + "hours studied";
+    studyTimeElement.textContent = num + "/" + dailyTarget + " hours studied";
    
 
     const progress = calculateProgress(num, dailyTarget);
@@ -457,7 +465,7 @@ input.addEventListener("input", function(){
 
 button.addEventListener("click", function(){
     if(input.value === ""){
-         studyTimeElement.textContent =  "0/" + dailyTarget + "hours studied";
+         resetDashboard();
 
         return;
        
@@ -466,15 +474,14 @@ button.addEventListener("click", function(){
     
     
      if(num < 0 || Number.isNaN(num)){
-        studyTimeElement.textContent =  "0/" + dailyTarget + "hours studied";
-        percentageElement.textContent = "0% completed";
-         progressBar.style.width = "0%";
+       resetDashboard();
         return;
      }
-     const progress = calculateProgress(num, dailyTarget);
+     studyHours = num;
+      progress = calculateProgress(num, dailyTarget);
     updateProgressMessage(num, dailyTarget);
     percentageElement.textContent = progress + "% completed";
-     studyTimeElement.textContent = num + "/" + dailyTarget + "hours studied";
+     studyTimeElement.textContent = num + "/" + dailyTarget + " hours studied";
      progressBar.style.width = progress + "%";
 })
 
@@ -507,17 +514,18 @@ addHoursButton.addEventListener("click", function(){
  const num = addHoursInput.value;
  const hours = Number(num);
     if(addHoursInput.value === ""){
-        addTotalHours.textContent = "Total hours: " + totalHours;
+
 
         return;
     }
 
     if(hours<0 || Number.isNaN(hours)){
-        addTotalHours.textContent = "Total hours: " + totalHours;
+
         return;
     }
+   
     totalHours += hours;
-    addTotalHours.textContent = "Total hours: " + totalHours;
+    addTotalHours.textContent = "Total hours: " + Math.round(totalHours * 10) / 10;
     addHoursInput.value = "";
 
 })
