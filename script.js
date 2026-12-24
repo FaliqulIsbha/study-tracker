@@ -580,7 +580,8 @@ stopButton.addEventListener("click", function(){
 
  const subjectForm = document.getElementById("subject-form");
  const subjectInput = document.getElementById("subject-input");
- const subjectMessage = document.getElementById("message");
+ const subjectMessage = document.getElementById("subject-message");
+ const subjectList = document.getElementById("subject-list");
 
 
  subjectForm.addEventListener("submit", function(event){
@@ -592,6 +593,9 @@ stopButton.addEventListener("click", function(){
             subjectInput.value = "";
             return; 
         }
+        const newItem = document.createElement("li");
+        newItem.textContent = enteredSubject;
+        subjectList.appendChild(newItem);
         subjectMessage.textContent = enteredSubject + " added successfully!";
         subjectInput.value = "";
         
