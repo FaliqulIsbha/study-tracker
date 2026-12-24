@@ -594,10 +594,24 @@ stopButton.addEventListener("click", function(){
             return; 
         }
         const newItem = document.createElement("li");
-        newItem.textContent = enteredSubject;
-        subjectList.appendChild(newItem);
+        const subjectName = document.createElement("span");
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.style.marginLeft = "15px";
+        subjectName.textContent = enteredSubject;
+
+        // newItem.textContent = enteredSubject;
+       
+        newItem.appendChild(subjectName);
+        newItem.appendChild(removeButton);
+
         subjectMessage.textContent = enteredSubject + " added successfully!";
         subjectInput.value = "";
+
+        removeButton.addEventListener("click", function(){
+            newItem.remove();
+        });
+         subjectList.appendChild(newItem);
         
  })
 
