@@ -583,6 +583,8 @@ stopButton.addEventListener("click", function(){
  const subjectMessage = document.getElementById("subject-message");
  const subjectList = document.getElementById("subject-list");
 
+ const newSubjects =[];
+
 
  subjectForm.addEventListener("submit", function(event){
 
@@ -593,27 +595,38 @@ stopButton.addEventListener("click", function(){
             subjectInput.value = "";
             return; 
         }
-        const newItem = document.createElement("li");
-        const subjectName = document.createElement("span");
-        const removeButton = document.createElement("button");
-        removeButton.textContent = "Remove";
-        removeButton.style.marginLeft = "15px";
-        subjectName.textContent = enteredSubject;
+        
+       
+        newSubjects.push(enteredSubject);
+        renderSubjects();
 
         // newItem.textContent = enteredSubject;
        
-        newItem.appendChild(subjectName);
-        newItem.appendChild(removeButton);
+       
 
         subjectMessage.textContent = enteredSubject + " added successfully!";
         subjectInput.value = "";
 
-        removeButton.addEventListener("click", function(){
-            newItem.remove();
-        });
-         subjectList.appendChild(newItem);
+       
+        
         
  })
+
+function renderSubjects(){
+    // subjectList.innerHTML = "";
+    for(const sub of newSubjects){
+        const newItem = document.createElement("li");
+    newItem.textContent = sub;
+    subjectList.appendChild(newItem);
+        console.log(sub);
+    }
+    
+ }
+ 
+
+
+ // DAY 34
+
 
 
 
