@@ -597,7 +597,10 @@ stopButton.addEventListener("click", function(){
         }
         
        
-        newSubjects.push(enteredSubject);
+        newSubjects.push({
+            name : enteredSubject,
+            hours: 0
+        });
         renderSubjects();
 
         // newItem.textContent = enteredSubject;
@@ -612,13 +615,13 @@ stopButton.addEventListener("click", function(){
         
  })
 
-function renderSubjects(){
-    // subjectList.innerHTML = "";
+const renderSubjects = () => {
+    subjectList.innerHTML = "";
     for(const sub of newSubjects){
         const newItem = document.createElement("li");
-    newItem.textContent = sub;
+    newItem.textContent = `${sub.name} - ${sub.hours} hours`;
     subjectList.appendChild(newItem);
-        console.log(sub);
+        // console.log(sub);
     }
     
  }
