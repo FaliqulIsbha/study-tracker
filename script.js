@@ -158,114 +158,114 @@ progressBar.style.width = progress + "%";
 //     completed : true
 // };
 
-const subjects = [
-    {
-        name: "DBMS",
-        hours : 3,
-        completed : false
-    },
-    {
-        name: "DSA",
-        hours : 4,
-        completed : false
-    },
-    {
-        name: "OS",
-        hours : 2,
-        completed : false
-    },
-    {
-        name: "CN",
-        hours : 3,
-        completed : false
-    },
-    {
-        name: "Java",
-        hours : 5,
-        completed : true
+// const subjects = [
+//     {
+//         name: "DBMS",
+//         hours : 3,
+//         completed : false
+//     },
+//     {
+//         name: "DSA",
+//         hours : 4,
+//         completed : false
+//     },
+//     {
+//         name: "OS",
+//         hours : 2,
+//         completed : false
+//     },
+//     {
+//         name: "CN",
+//         hours : 3,
+//         completed : false
+//     },
+//     {
+//         name: "Java",
+//         hours : 5,
+//         completed : true
 
-    }
-]
+//     }
+// ]
 
-for(let i =0; i<subjects.length;i++){
-    console.log(subjects[i].name + " : " + subjects[i].hours + " hours");
-    if(subjects[i].completed){
-        console.log(subjects[i].name + " is completed");
-    }
-}
+// for(let i =0; i<subjects.length;i++){
+//     console.log(subjects[i].name + " : " + subjects[i].hours + " hours");
+//     if(subjects[i].completed){
+//         console.log(subjects[i].name + " is completed");
+//     }
+// }
 
-for(let i =0;i<subjects.length;i++){
-    const progress = calculateProgress(subjects[i].hours,dailyTarget);
-    console.log(subjects[i].name + " : " + progress + "%");
+// for(let i =0;i<subjects.length;i++){
+//     const progress = calculateProgress(subjects[i].hours,dailyTarget);
+//     console.log(subjects[i].name + " : " + progress + "%");
 
-    const percentage = document.getElementById(subjects[i].name.toLowerCase() + "-percentage");
-    const bar = document.querySelector("." + subjects[i].name.toLowerCase() + "-width");
-    if(!percentage || !bar){
-        console.warn(subjects[i].name + " elements are missing");
-        continue;
-    }
+//     const percentage = document.getElementById(subjects[i].name.toLowerCase() + "-percentage");
+//     const bar = document.querySelector("." + subjects[i].name.toLowerCase() + "-width");
+//     if(!percentage || !bar){
+//         console.warn(subjects[i].name + " elements are missing");
+//         continue;
+//     }
 
-    updateSubjectProgress(progress, percentage, bar);
-}
+//     updateSubjectProgress(progress, percentage, bar);
+// }
 
 // ARRAY FUNCTIONS
 
-subjects.forEach(function(element, index){
-    if(index !== 0 && index !== subjects.length-1){
-        console.log(index + " : " + element.name);
+// subjects.forEach(function(element, index){
+//     if(index !== 0 && index !== subjects.length-1){
+//         console.log(index + " : " + element.name);
 
-    }
+//     }
    
     
-});
+// });
 
 // FOR EACH LOOP
 
-subjects.forEach(function(element, index){
-    if(index !== 0 && index !== subjects.length-1){
-        console.log(element.name + " : " + element.hours + " hours");
-    }
-});
+// subjects.forEach(function(element, index){
+//     if(index !== 0 && index !== subjects.length-1){
+//         console.log(element.name + " : " + element.hours + " hours");
+//     }
+// });
 
 // FILTER()
 
-const completedSubjects = subjects.filter(function(element){
-  return element.completed === true
+// const completedSubjects = subjects.filter(function(element){
+//   return element.completed === true
     
-});
+// });
 
 
 
-completedSubjects.forEach(function(element){
-    console.log(element.name);
-})
+// completedSubjects.forEach(function(element){
+//     console.log(element.name);
+// })
 
 // FIND()
 
-const dsaSubject = subjects.find(function(element){
-   return element.name === "DSA";
-})
+// const dsaSubject = subjects.find(function(element){
+//    return element.name === "DSA";
+// })
 
-console.log(dsaSubject);
+// console.log(dsaSubject);
 
 // day 19 implementation
 
-const completedTargetSubject = subjects.find(function(element){
-   return element.hours >= dailyTarget;
-})
+// const completedTargetSubject = subjects.find(function(element){
+//    return element.hours >= dailyTarget;
+// })
 
-console.log(completedTargetSubject);
+// console.log(completedTargetSubject);
 
 // MAP()
 
-const subjectHours = subjects.map(function(element){
-    return element.hours;
-});
-console.log(subjectHours);
-const subjectProgress = subjects.map(function(element){
-    return (element.hours / dailyTarget) * 100;
-});
-console.log(subjectProgress);
+// const subjectHours = subjects.map(function(element){
+//     return element.hours;
+// });
+// console.log(subjectHours);
+// const subjectProgress = subjects.map(function(element){
+//     return (element.hours / dailyTarget) * 100;
+// });
+// console.log(subjectProgress);
 
 
 //filter and map
@@ -281,50 +281,50 @@ console.log(subjectProgress);
 
 
 // CHAINING OF FUNCTION
-const targetReachedNames = subjects
-    .filter(function(element) {
-        return element.hours >= dailyTarget;
-    })
-    .map(function(element) {
-        return element.name;
-    });
+// const targetReachedNames = subjects
+//     .filter(function(element) {
+//         return element.hours >= dailyTarget;
+//     })
+//     .map(function(element) {
+//         return element.name;
+//     });
 
-console.log(targetReachedNames);
+// console.log(targetReachedNames);
 
-// some()
+// // some()
 
-const hasReachedTarget = subjects.some(function(element){
-    return element.hours >= dailyTarget;
-});
+// const hasReachedTarget = subjects.some(function(element){
+//     return element.hours >= dailyTarget;
+// });
 
-console.log(hasReachedTarget);
+// console.log(hasReachedTarget);
 
 
 // every()
 
 
-const allReachedTarget = subjects.every(function(element){
-    return element.hours >= dailyTarget;
-});
+// const allReachedTarget = subjects.every(function(element){
+//     return element.hours >= dailyTarget;
+// });
 
-console.log(allReachedTarget);
+// console.log(allReachedTarget);
 
-const allCompleted = subjects.every(function(element){
-    return element.completed;
-})
+// const allCompleted = subjects.every(function(element){
+//     return element.completed;
+// })
 
-if(allCompleted){
-    console.log("All subjects completed!!");
-}
+// if(allCompleted){
+//     console.log("All subjects completed!!");
+// }
 
-// pending using some()
+// // pending using some()
 
-const stillPending = subjects.some(function(element){
-    return !element.completed;
-})
-if(stillPending){
-    console.log("Some subjects are still pending");
-}
+// const stillPending = subjects.some(function(element){
+//     return !element.completed;
+// })
+// if(stillPending){
+//     console.log("Some subjects are still pending");
+// }
 
 // reduce()
 
@@ -338,101 +338,101 @@ if(stillPending){
 // console.log(totalHours);
 
 
-const completedHours = subjects.reduce(function(sum, element){
-    if(element.hours>= dailyTarget){
-        return sum + element.hours;
-    }
-    else{
-        return sum;
-    }
-}, 0);
+// const completedHours = subjects.reduce(function(sum, element){
+//     if(element.hours>= dailyTarget){
+//         return sum + element.hours;
+//     }
+//     else{
+//         return sum;
+//     }
+// }, 0);
 
-console.log(completedHours);
-
-
-const subjectCompleted = subjects.reduce(function(completed, element){
-        if(element.completed){
-            return completed + 1;
-        }
-        else{
-            return completed;
-        }
-}, 0);
-
-console.log(subjectCompleted);
-// console.log(totalHours/subjects.length);
-
-// DAY 23
-
-const multi = subjects
-    .filter(function(element){
-        if(element.completed && element.hours>=3){
-            return element;
-        }
-    })
-    .map(function(subject){
-        return subject.name;
-    })
-console.log(multi);
+// console.log(completedHours);
 
 
-const multi2 = subjects.every(function(element){
-    if(!element.completed){
-        return true;
-    }
-    return element.hours >= 3;
-})
-console.log(multi2);
+// const subjectCompleted = subjects.reduce(function(completed, element){
+//         if(element.completed){
+//             return completed + 1;
+//         }
+//         else{
+//             return completed;
+//         }
+// }, 0);
+
+// console.log(subjectCompleted);
+// // console.log(totalHours/subjects.length);
+
+// // DAY 23
+
+// const multi = subjects
+//     .filter(function(element){
+//         if(element.completed && element.hours>=3){
+//             return element;
+//         }
+//     })
+//     .map(function(subject){
+//         return subject.name;
+//     })
+// console.log(multi);
 
 
-const multi3 = subjects.find(function(element){
-    return element.completed === false && element.hours < 3;
-})
-
-console.log(multi3);
-
-
-const multi4 = subjects.reduce(function(count, element){
-    if(element.completed){
-       return  count +1;
-    }
-    return count;
-    },0);
-
-console.log((multi4/subjects.length)*100 + "%"+ " subjects has been completed.");
-
-const multi5 = subjects.reduce(function(count, element){
-    if(element.hours >= dailyTarget){
-        return count +1;
-    }
-    return count;
-}, 0);
-
-console.log((multi5/subjects.length)*100 + "%" + " subjects have reached the daily target.");
-
-// day 24 challenges
+// const multi2 = subjects.every(function(element){
+//     if(!element.completed){
+//         return true;
+//     }
+//     return element.hours >= 3;
+// })
+// console.log(multi2);
 
 
-// #1
-const pendingSubject = subjects.filter(function(element){
-    return !(element.completed);
-})
-.map(function(element){
-    return element.name;
-})
-console.log(pendingSubject);
+// const multi3 = subjects.find(function(element){
+//     return element.completed === false && element.hours < 3;
+// })
 
-// #2
+// console.log(multi3);
 
-const noOfCompletedSubjects = subjects.reduce(function(sum, element){
-    if(element.completed){
-        return sum+1;
-    }
-    return sum;
 
-},0);
+// const multi4 = subjects.reduce(function(count, element){
+//     if(element.completed){
+//        return  count +1;
+//     }
+//     return count;
+//     },0);
 
-console.log(noOfCompletedSubjects);
+// console.log((multi4/subjects.length)*100 + "%"+ " subjects has been completed.");
+
+// const multi5 = subjects.reduce(function(count, element){
+//     if(element.hours >= dailyTarget){
+//         return count +1;
+//     }
+//     return count;
+// }, 0);
+
+// console.log((multi5/subjects.length)*100 + "%" + " subjects have reached the daily target.");
+
+// // day 24 challenges
+
+
+// // #1
+// const pendingSubject = subjects.filter(function(element){
+//     return !(element.completed);
+// })
+// .map(function(element){
+//     return element.name;
+// })
+// console.log(pendingSubject);
+
+// // #2
+
+// const noOfCompletedSubjects = subjects.reduce(function(sum, element){
+//     if(element.completed){
+//         return sum+1;
+//     }
+//     return sum;
+
+// },0);
+
+// console.log(noOfCompletedSubjects);
 
 //INPUT AND BUTTON using DOM
 
@@ -582,25 +582,41 @@ stopButton.addEventListener("click", function(){
  const subjectInput = document.getElementById("subject-input");
  const subjectMessage = document.getElementById("subject-message");
  const subjectList = document.getElementById("subject-list");
+ const subjectStudyHours = document.getElementById("subject-hours"); 
+ const subjectTarget = document.getElementById("subject-target");
 
- const newSubjects =[];
+ const subjects =[];
 
 
  subjectForm.addEventListener("submit", function(event){
 
         event.preventDefault();
         const enteredSubject = subjectInput.value.trim();
+        const enteredHours = Number(subjectStudyHours.value);
+        const enteredTargetHours = Number(subjectTarget.value);
         if(enteredSubject === ""){
             subjectMessage.textContent = "Please enter a subject!";
             subjectInput.value = "";
             return; 
         }
+        if(enteredHours < 0 || subjectStudyHours.value === ""){
+            subjectMessage.textContent = "Please enter valid subject hours";
+            subjectStudyHours.value = "";
+            return;
+        }
+        if(enteredTargetHours <= 0 || subjectTarget.value === ""){
+            subjectMessage.textContent = "Please enter valid target hours";
+            subjectTarget.value = "";
+            return;
+        } 
         
        
-        newSubjects.push({
+        subjects.push({
             name : enteredSubject,
-            hours: 0
+            hours: enteredHours,
+            targetHours : enteredTargetHours
         });
+        
         renderSubjects();
 
         // newItem.textContent = enteredSubject;
@@ -609,6 +625,8 @@ stopButton.addEventListener("click", function(){
 
         subjectMessage.textContent = enteredSubject + " added successfully!";
         subjectInput.value = "";
+        subjectStudyHours.value = "";
+        subjectTarget.value = "";
 
        
         
@@ -617,13 +635,45 @@ stopButton.addEventListener("click", function(){
 
 const renderSubjects = () => {
     subjectList.innerHTML = "";
-    for(const sub of newSubjects){
-        const newItem = document.createElement("li");
-    newItem.textContent = `${sub.name} - ${sub.hours} hours`;
-    subjectList.appendChild(newItem);
+    for(const sub of subjects){
+        const outerCard = document.createElement("div");
+
+        
+        outerCard.className = sub.name.toLowerCase();
+
+        const subjectProgression = document.createElement("div");
+        subjectProgression.className = "subject-progression";
+        outerCard.appendChild(subjectProgression);
+        const subjectName = document.createElement("p");
+        subjectName.textContent = sub.name.toUpperCase();
+        const percentage = document.createElement("p");
+        percentage.className = sub.name.toLowerCase() + "-percentage";
+        subjectProgression.appendChild(subjectName);
+        subjectProgression.appendChild(percentage);
+
+        const progressValue = calculateProgress(sub.hours, sub.targetHours);
+        percentage.textContent = progressValue.toFixed(1) + "% completed";
+
+        const outerProgressBar = document.createElement("div");
+        outerProgressBar.className = "progress-bar";
+        const innerProgressBar = document.createElement("div");
+        innerProgressBar.className = "progress";
+
+        innerProgressBar.style.width = progressValue + "%";
+        outerProgressBar.appendChild(innerProgressBar);
+        outerCard.appendChild(outerProgressBar);
+        
+        subjectList.appendChild(outerCard);
+
+
+
+
+        
+    //     const newItem = document.createElement("li");
+    // newItem.textContent = `${sub.name} - ${sub.hours} hours`;
+    // subjectList.appendChild(newItem);
         // console.log(sub);
     }
-    
  }
  
 

@@ -162,4 +162,7 @@ main{
 
 }
 
+#subject-list > div {
+    margin-bottom: 15px; 
+}
 

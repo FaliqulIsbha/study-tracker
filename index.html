@@ -61,7 +61,7 @@
 
             <h2>My subjects</h2>
             <div class="subjects">
-                <div class="dbms">
+                <!-- <div class="dbms">
                     <div class="subject-progression">
                         <p>DBMS</p>
                         <p id="dbms-percentage">40% completed</p>
@@ -72,9 +72,9 @@
                         <div class="progress dbms-width"></div>
 
                     </div>
-                </div>
+                </div> -->
 
-                <div class="dsa">
+                <!-- <div class="dsa">
                     <p class="badge">NEW</p>
 
                     <div class="subject-progression dsa-progression">
@@ -91,9 +91,9 @@
                     </div>
 
 
-                </div>
+                </div> -->
 
-                <div class="os">
+                <!-- <div class="os">
                     <div class="subject-progression">
                         <p>OS</p>
                         <p id="os-percentage">20% completed</p>
@@ -103,9 +103,9 @@
                         <div class="progress os-width"></div>
 
                     </div>
-                </div>
+                </div> -->
 
-                <div class="cn">
+                <!-- <div class="cn">
                     <div class="subject-progression">
                         <p>CN</p>
                         <p id="cn-percentage">30% completed</p>
@@ -113,10 +113,10 @@
                     <div class="progress-bar">
                         <div class="progress cn-width"></div>
                     </div>
-                </div>
+                </div> -->
 
 
-                <div class="java">
+                <!-- <div class="java">
                     <div class="subject-progression">
                         <p>JAVA</p>
                         <p id="java-percentage">50% completed</p>
@@ -125,16 +125,17 @@
                         <div class="progress java-width"></div>
                     </div>
 
-                </div>
+                </div> -->
 
 
 
             </div>
-            <h3>My subjects</h3>
-            <ul id = "subject-list"></ul>
+            <div id = "subject-list"></div>
 
             <form id="subject-form">
                 <input type="text" id="subject-input" placeholder="Enter subject name">
+                <input type = "number" min = "0" step = "any" id = "subject-hours" placeholder = "Enter total study hours of subject">
+                <input type = "number" min ="0.1" step = "any" id = "subject-target" placeholder = "Enter target hours of subject">
                 <button type="submit">Add Subject</button>
 
             </form>
