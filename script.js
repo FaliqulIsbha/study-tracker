@@ -585,7 +585,7 @@ stopButton.addEventListener("click", function(){
  const subjectStudyHours = document.getElementById("subject-hours"); 
  const subjectTarget = document.getElementById("subject-target");
 
- const subjects =[];
+ let subjects =[];
 
 
  subjectForm.addEventListener("submit", function(event){
@@ -612,6 +612,7 @@ stopButton.addEventListener("click", function(){
         
        
         subjects.push({
+            id : Date.now(),
             name : enteredSubject,
             hours: enteredHours,
             targetHours : enteredTargetHours
@@ -656,14 +657,27 @@ const renderSubjects = () => {
 
         const outerProgressBar = document.createElement("div");
         outerProgressBar.className = "progress-bar";
+
         const innerProgressBar = document.createElement("div");
         innerProgressBar.className = "progress";
 
         innerProgressBar.style.width = progressValue + "%";
+
         outerProgressBar.appendChild(innerProgressBar);
         outerCard.appendChild(outerProgressBar);
-        
         subjectList.appendChild(outerCard);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Remove";
+
+        outerCard.appendChild(deleteButton);
+
+        deleteButton.addEventListener("click", function(){
+            subjects = subjects.filter(subject => subject.id !== sub.id );
+            subjectMessage.textContent = sub.name + " removed successfully";
+            renderSubjects();
+        })
+
 
 
 
