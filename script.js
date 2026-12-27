@@ -609,6 +609,17 @@ stopButton.addEventListener("click", function(){
             subjectTarget.value = "";
             return;
         } 
+       const isDuplicate = subjects.some(
+    s => s.name.toLowerCase().trim() === enteredSubject.toLowerCase().trim()
+);
+        if(isDuplicate){
+             subjectMessage.textContent = "Subject already added";
+             return;
+
+        }
+       
+            
+        
         
        
         subjects.push({
@@ -619,6 +630,7 @@ stopButton.addEventListener("click", function(){
         });
         
         renderSubjects();
+
 
         // newItem.textContent = enteredSubject;
        
@@ -648,7 +660,7 @@ const renderSubjects = () => {
         const subjectName = document.createElement("p");
         subjectName.textContent = sub.name.toUpperCase();
         const percentage = document.createElement("p");
-        percentage.className = sub.name.toLowerCase() + "-percentage";
+        // percentage.className = sub.name.toLowerCase() + "-percentage";
         subjectProgression.appendChild(subjectName);
         subjectProgression.appendChild(percentage);
 
@@ -669,14 +681,19 @@ const renderSubjects = () => {
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Remove";
+        deleteButton.dataset.id = sub.id;
+        
 
         outerCard.appendChild(deleteButton);
 
-        deleteButton.addEventListener("click", function(){
-            subjects = subjects.filter(subject => subject.id !== sub.id );
-            subjectMessage.textContent = sub.name + " removed successfully";
-            renderSubjects();
-        })
+        // deleteButton.addEventListener("click", function(){
+        //     subjects = subjects.filter(subject => subject.id !== sub.id );
+        //     subjectMessage.textContent = sub.name + " removed successfully";
+        //     renderSubjects();
+        // })
+
+       
+        
 
 
 
@@ -689,6 +706,24 @@ const renderSubjects = () => {
         // console.log(sub);
     }
  }
+ subjectList.addEventListener("click", function(event){
+            console.log(event.target);
+            const clickedButton = event.target.closest("button");
+            if(!clickedButton){
+            return;
+        }
+        if (!subjectList.contains(clickedButton)) return;
+
+            const id = Number(clickedButton.dataset.id);
+            const subjectToDelete = subjects.find(subject => subject.id === id);
+            subjectMessage.textContent = subjectToDelete.name + " removed successfully";
+            subjects = subjects.filter(subject => id !== subject.id);
+            
+            
+            renderSubjects();
+        console.log(id);
+        
+        }) 
  
 
 
