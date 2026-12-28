@@ -5,6 +5,34 @@ function sayHello(){
 }
 
 
+function saveSubjects(){
+ const jsonSubject = JSON.stringify(subjects);
+ localStorage.setItem("studyTrackerSubjects", jsonSubject);    
+}
+
+function loadSubjects(){
+    const savedData = localStorage.getItem("studyTrackerSubjects");
+    if(!savedData){
+        subjects =[];
+        return;
+    }
+      try{
+        const loadedSubject = JSON.parse(savedData);
+        if(Array.isArray(loadedSubject)){
+        subjects = loadedSubject;
+    }
+    else{
+        subjects =[];
+    }
+
+      }
+      catch(error){
+        console.log("Invalid saved data", error);
+        subjects = [];
+      }
+}
+
+
 
 
 function updateProgressMessage(studyHours, dailyTarget){
@@ -628,7 +656,7 @@ stopButton.addEventListener("click", function(){
             hours: enteredHours,
             targetHours : enteredTargetHours
         });
-        
+        saveSubjects();
         renderSubjects();
 
 
@@ -652,7 +680,7 @@ const renderSubjects = () => {
         const outerCard = document.createElement("div");
 
         
-        outerCard.className = sub.name.toLowerCase();
+        outerCard.className = "subject-card";
 
         const subjectProgression = document.createElement("div");
         subjectProgression.className = "subject-progression";
@@ -719,7 +747,7 @@ const renderSubjects = () => {
             subjectMessage.textContent = subjectToDelete.name + " removed successfully";
             subjects = subjects.filter(subject => id !== subject.id);
             
-            
+            saveSubjects();
             renderSubjects();
         console.log(id);
         
@@ -727,7 +755,9 @@ const renderSubjects = () => {
  
 
 
- // DAY 34
+ // DAY 37-38
+
+ 
 
 
 
@@ -765,3 +795,5 @@ const renderSubjects = () => {
 
 
 
+loadSubjects();
+renderSubjects();
