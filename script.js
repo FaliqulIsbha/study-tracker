@@ -710,9 +710,27 @@ const renderSubjects = () => {
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Remove";
         deleteButton.dataset.id = sub.id;
+
+        deleteButton.className = "remove-button";
         
 
         outerCard.appendChild(deleteButton);
+
+
+        const inputHours = document.createElement("input");
+        inputHours.type = "number";
+        inputHours.placeholder = "Enter Hours studied";
+        inputHours.className = "input";
+        const updateButton = document.createElement("button");
+        updateButton.textContent = "Update Hours";
+
+        updateButton.dataset.id = sub.id;
+
+        outerCard.appendChild(inputHours);
+        outerCard.appendChild(updateButton);
+
+        updateButton.className = "update-hours";
+
 
         // deleteButton.addEventListener("click", function(){
         //     subjects = subjects.filter(subject => subject.id !== sub.id );
@@ -740,7 +758,9 @@ const renderSubjects = () => {
             if(!clickedButton){
             return;
         }
-        if (!subjectList.contains(clickedButton)) return;
+        if (!clickedButton.classList.contains("remove-button")){
+            return;
+        } 
 
             const id = Number(clickedButton.dataset.id);
             const subjectToDelete = subjects.find(subject => subject.id === id);
@@ -752,6 +772,35 @@ const renderSubjects = () => {
         console.log(id);
         
         }) 
+
+
+        subjectList.addEventListener("click", function(event){
+            const clickedButton = event.target.closest("button");
+            if(!clickedButton){
+            return;
+        }
+            if(!clickedButton.classList.contains("update-hours")){
+                return;
+            }
+             const id = Number(clickedButton.dataset.id);
+            const subject = subjects.find(s => s.id === id);
+
+            const card = clickedButton.closest(".subject-card");
+            const input = card.querySelector("input");
+            if(input.value.trim()=== ""){
+                subjectMessage.textContent = "Please enter valid study Hours";
+                return;
+            }
+            const newHours = Number(input.value);
+            if(newHours<0){
+                subjectMessage.textContent = "You can't study negative hours";
+                return;
+            }
+            subject.hours = newHours;
+            subjectMessage.textContent = "Hours updated successfully";
+            saveSubjects();
+            renderSubjects();
+        })
  
 
 
