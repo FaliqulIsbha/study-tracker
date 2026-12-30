@@ -567,42 +567,42 @@ resetButton.addEventListener("click", function(){
 })
 
 
-const targetButton = document.getElementById("target-button");
-const startButton = document.getElementById("start-button");
-const stopButton = document.getElementById("stop-button");
+// const targetButton = document.getElementById("target-button");
+// const startButton = document.getElementById("start-button");
+// const stopButton = document.getElementById("stop-button");
 
 
-startButton.addEventListener("click", function(){
-    targetButton.addEventListener("click", sayHello);
+// startButton.addEventListener("click", function(){
+//     targetButton.addEventListener("click", sayHello);
 
-})
+// })
 
-stopButton.addEventListener("click", function(){
-     targetButton.removeEventListener("click", sayHello);
-});
+// stopButton.addEventListener("click", function(){
+//      targetButton.removeEventListener("click", sayHello);
+// });
 
- const grandparent = document.getElementById("grandparent");
- const parent = document.getElementById("parent");
- const child = document.getElementById("child");
+//  const grandparent = document.getElementById("grandparent");
+//  const parent = document.getElementById("parent");
+//  const child = document.getElementById("child");
 
- grandparent.addEventListener("click", function(event){
-    console.log("Grandparent");
-    console.log("Grandparent : " + event.target.id);
-    console.log("Grandparent's current : "+ event.currentTarget.id);
- })
+//  grandparent.addEventListener("click", function(event){
+//     console.log("Grandparent");
+//     console.log("Grandparent : " + event.target.id);
+//     console.log("Grandparent's current : "+ event.currentTarget.id);
+//  })
 
- parent.addEventListener("click", function(event){
-    console.log("Parent");
-    console.log("Parent : " + event.target.id);
-    console.log("Parent's current : " + event.currentTarget.id);
-    event.stopPropagation();
- })
+//  parent.addEventListener("click", function(event){
+//     console.log("Parent");
+//     console.log("Parent : " + event.target.id);
+//     console.log("Parent's current : " + event.currentTarget.id);
+//     event.stopPropagation();
+//  })
 
- child.addEventListener("click", function(event){
-    console.log("Child");
-    console.log("Child : " + event.target.id);
-    console.log("Child's current : " +event.currentTarget.id);
- })
+//  child.addEventListener("click", function(event){
+//     console.log("Child");
+//     console.log("Child : " + event.target.id);
+//     console.log("Child's current : " +event.currentTarget.id);
+//  })
 
 
 
@@ -764,7 +764,7 @@ const renderSubjects = () => {
 
             const id = Number(clickedButton.dataset.id);
             const subjectToDelete = subjects.find(subject => subject.id === id);
-            subjectMessage.textContent = subjectToDelete.name + " removed successfully";
+            subjectMessage.textContent = subjectToDelete.name.toUpperCase() + " removed successfully";
             subjects = subjects.filter(subject => id !== subject.id);
             
             saveSubjects();
@@ -784,6 +784,9 @@ const renderSubjects = () => {
             }
              const id = Number(clickedButton.dataset.id);
             const subject = subjects.find(s => s.id === id);
+            if(!subject){
+                return;
+            }
 
             const card = clickedButton.closest(".subject-card");
             const input = card.querySelector("input");
@@ -792,12 +795,12 @@ const renderSubjects = () => {
                 return;
             }
             const newHours = Number(input.value);
-            if(newHours<0){
+            if(newHours<0 || Number.isNaN(newHours)){
                 subjectMessage.textContent = "You can't study negative hours";
                 return;
             }
             subject.hours = newHours;
-            subjectMessage.textContent = "Hours updated successfully";
+            subjectMessage.textContent = subject.name.toUpperCase() + " Hours updated successfully";
             saveSubjects();
             renderSubjects();
         })
