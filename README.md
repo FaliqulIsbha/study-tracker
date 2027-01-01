@@ -24,13 +24,13 @@ A simple web application that helps students organise their subjects, track stud
 1. Clone this repository:
 
    ```bash
-   git clone [YOUR_REPOSITORY_URL]
+   git clone https://github.com/FaliqulIsbha/study-tracker.git
    ```
 
 2. Open the project folder:
 
    ```bash
-   cd studentstudytracker
+   cd study-tracker
    ```
 
 3. Open `index.html` in your browser.
